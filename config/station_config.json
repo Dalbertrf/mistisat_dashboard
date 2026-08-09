@@ -1,0 +1,101 @@
+{
+  "station_name": "MISTISAT Base Local",
+  "mission_id": "MISTISAT-SIM-001",
+  "vehicle_id": 1,
+  "theme": "dark",
+  "units": "metric",
+  "refresh_hz": 10,
+  "command_transport": "AUTO",
+  "maintenance_mode": true,
+  "require_double_confirm": true,
+  "serial": {
+    "enabled": true,
+    "port": "COM8",
+    "baudrate": 57600,
+    "reconnect": true,
+    "timeout_s": 2.0
+  },
+  "mqtt": {
+    "enabled": true,
+    "host": "8555c690e3284926ad38522cb0217fe1.s1.eu.hivemq.cloud",
+    "port": 8883,
+    "username": "mistisat",
+    "password": "123456789",
+    "password_env": "MISTISAT_MQTT_PASSWORD",
+    "tls": true,
+    "client_id": "mistisat-ground-station",
+    "keepalive_s": 30,
+    "qos": 1,
+    "retain": false,
+    "topic_base": "mistisat"
+  },
+  "servo": {
+    "initial_safe_deg": 180,
+    "parachute_release_deg": 145,
+    "arms_open_deg": 0,
+    "arms_closed_deg": 180,
+    "min_deg": 0,
+    "max_deg": 180,
+    "move_speed_deg_s": 90,
+    "timeout_ms": 5000,
+    "confirmation_required": true
+  },
+  "battery": {
+    "cells": 2,
+    "max_voltage_v": 8.4,
+    "nominal_voltage_v": 7.4,
+    "warning_voltage_v": 7.0,
+    "critical_voltage_v": 6.6,
+    "r1_kohm": 30.0,
+    "r2_kohm": 10.0,
+    "divider_factor": 4.0
+  },
+  "attitude": {
+    "roll_sign": 1,
+    "pitch_sign": 1,
+    "yaw_sign": -1,
+    "roll_offset_deg": 0.0,
+    "pitch_offset_deg": 0.0,
+    "yaw_offset_deg": 0.0
+  },
+  "simulator": {
+    "enabled": false,
+    "publish_rf": true,
+    "publish_mqtt": true,
+    "frequency_hz": 5,
+    "max_altitude_m": 104.0,
+    "route_radius_m": 420.0
+  },
+  "control": {
+    "roll": {
+      "kp": 10.0,
+      "ki": 0.0,
+      "kd": 0.0
+    },
+    "pitch": {
+      "kp": 10.0,
+      "ki": 0.0,
+      "kd": 0.0
+    },
+    "yaw": {
+      "kp": 5.0,
+      "ki": 0.0,
+      "kd": 0.0
+    },
+    "target_descent_mps": -1.5,
+    "base_descent_us": 1240,
+    "descent_kd_us_per_mps": 140,
+    "max_descent_assist_us": 400,
+    "motor_max_us": 1600,
+    "m1_trim_us": -105,
+    "m2_trim_us": 105,
+    "m3_trim_us": -105,
+    "m4_trim_us": 105
+  },
+  "mission_detection": {
+    "freefall_accel_threshold_g": 0.45,
+    "parachute_verify_timeout_ms": 3000,
+    "landing_altitude_m": 1.0,
+    "landing_speed_mps": 0.45
+  }
+}
